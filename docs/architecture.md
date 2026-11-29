@@ -1,28 +1,30 @@
-# Architecture and setup
+# How the project works
 
-## Runtime flow
+## What happens when you use the app
 
-```mermaid
-flowchart LR
-  CSV[Raw delivery CSV] --> Train[src.train]
-  Train --> Split[Train / validation / test]
-  Split --> Pipe[Imputation + scaling / one-hot + regressor]
-  Pipe --> Artifact[Joblib model artifact]
-  Artifact --> App[Streamlit form]
-  App --> Predict[src.predict]
-  Predict --> ETA[Estimated minutes + test MAE context]
-```
+1. The training script reads the delivery CSV.
+2. It cleans a few basic data problems and splits the rows into groups for training, checking, and final testing.
+3. It trains and compares a few models.
+4. It saves the model that did best on the checking data.
+5. The Streamlit app loads that saved model and uses it to estimate delivery time from the details entered on the page.
 
-The app and training script share `src/schema.py`, which defines canonical feature names. This prevents the UI from silently passing columns in a different order or using the wrong target. The serialized artifact contains the fitted scikit-learn pipeline and basic model metadata. The pipeline stores its own imputers, encoder, scaler, and estimator, so inference repeats the same transformations used during training.
+The main files are:
 
-## Local installation
+- `src/schema.py` keeps the column names in one place, so the app and training code use the same names.
+- `src/train.py` reads the data, prepares it, trains the models, checks their scores, and saves the result.
+- `src/predict.py` loads the saved model and checks the information sent to it.
+- `app.py` shows the form and the estimate.
 
-Install Python 3.10–3.12, create a virtual environment, install `requirements-dev.txt`, and train the model as shown in the root README. Start the UI with `streamlit run app.py`. The first run creates ignored `models/` and `reports/` outputs.
+The saved model also includes the steps used to fill in missing values and change category names into numbers. This means the app prepares new orders the same way the training code did.
 
-## GitHub workflow
+## Running it on your computer
 
-`.github/workflows/ci.yml` checks out the repository, sets up Python 3.12, installs development dependencies, trains a fresh artifact, and runs pytest. The model is generated in CI rather than committed, which keeps the checked-in artifact reproducible from source data and code.
+Use Python 3.10, 3.11, or 3.12. Follow the setup commands in the main README. Run `python -m src.train` once before starting the app. Then run `python -m streamlit run app.py`. The model and score files are saved in `models/` and `reports/`.
 
-## Extending the app
+## GitHub checks
 
-If address entry or live traffic is added later, it needs an actual geocoding/routing provider and explicit treatment of provider errors and data permissions. A string hash or a fixed traffic assumption must not be presented as a real route estimate. Any new model feature must be added to the shared schema, training data, tests, and UI together.
+The file `.github/workflows/ci.yml` tells GitHub to set up Python, install the packages, train a model, and run the tests when a change is pushed. GitHub makes a fresh model during the check, so the model file does not need to be stored in the repository.
+
+## If the project is changed later
+
+The app cannot calculate a route or check live traffic. To add those features, the project would need a map or traffic service. If a new column is added to the model, update the shared column names, training code, app form, and tests too.
