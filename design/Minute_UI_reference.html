@@ -1,0 +1,1305 @@
+<!-- Minute — Timing Factors & Peak Hours -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minute — Timing Factors &amp; Peak Hours</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5F5E5E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E2E1',
+        'light-on-secondary-container': '#1C1B1B',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B1A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#C8C6C5',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#111111',
+        'dark-on-primary-container': '#E5E2E1',
+        'dark-secondary': '#C9C6C5',
+        'dark-on-secondary': '#313030',
+        'dark-secondary-container': '#484646',
+        'dark-on-secondary-container': '#E5E2E1',
+        'dark-tertiary': '#CAC6C3',
+        'dark-on-tertiary': '#32302F',
+        'dark-tertiary-container': '#121110',
+        'dark-on-tertiary-container': '#E5E2E1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5F5E5E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-1px', fontWeight: '600' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'result-update': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'result-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'result-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation (Shared Shell) -->
+    <header class="border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../landing-estimator/LandingEstimator.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">Minute</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../landing-estimator/LandingEstimator.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Estimator</a>
+          <a href="../route-breakdown/RouteBreakdown.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Route timeline</a>
+          <a href="../timing-factors/TimingFactors.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface border-b-2 border-light-primary pb-0.5">Timing factors</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../landing-estimator/LandingEstimator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Open estimator</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+
+        <!-- Page Intro -->
+        <div class="flex flex-col gap-gutter-md max-w-prose">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            How delivery minutes add up.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-secondary text-pretty">
+            Minute separates kitchen volume, street distance, and peak-hour demand so every estimate reflects real city conditions.
+          </p>
+        </div>
+
+        <!-- Two-Column Comparison: Order Size & Peak Hours -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Order Size Tiers -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg h-full">
+            <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Order size prep tiers</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Base kitchen time before courier pickup.</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Small (1–2 items)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Single bowl, sandwich, or coffee</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8–10 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Medium (3–5 items)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Dinner for two with sides</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">12–15 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Large (6+ items)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Group or family-style spread</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">18–22 min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Daily Demand Windows -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg h-full">
+            <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Daily demand windows</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Typical ticket queue and street congestion.</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Lunch rush (11:30 AM–1:30 PM)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Moderate kitchen queue</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+2 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dinner peak (5:30–8:30 PM)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Highest order volume &amp; traffic</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+4 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Off-peak (2:00–5:00 PM, 9:00 PM+)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Clear streets and open kitchens</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+0 min</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Courier Mode Comparison -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-filled -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">two_wheeler</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bike courier</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+              Fastest for routes under 2.5 miles. Cuts through downtown gridlock with minimal curb delay, adding 3–4 minutes in heavy rain.
+            </p>
+          </article>
+
+          <!-- COMPONENT: card-filled -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">directions_car</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Car courier</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+              Best for routes over 2.5 miles or large multi-bag orders. Faster on open avenues, with a 2–4 minute buffer for curb parking.
+            </p>
+          </article>
+        </div>
+
+        <!-- Bottom CTA Strip -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ready to check your route?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Enter pickup and drop-off addresses for a live window.</p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../landing-estimator/LandingEstimator.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Estimate delivery</span>
+          </a>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Minimal Footer (Shared Shell) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Minute</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Honest food delivery time estimates.</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
+
+<!-- Minute — Route Breakdown & Timeline -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minute — Route Breakdown &amp; Timeline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5F5E5E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E2E1',
+        'light-on-secondary-container': '#1C1B1B',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B1A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#C8C6C5',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#111111',
+        'dark-on-primary-container': '#E5E2E1',
+        'dark-secondary': '#C9C6C5',
+        'dark-on-secondary': '#313030',
+        'dark-secondary-container': '#484646',
+        'dark-on-secondary-container': '#E5E2E1',
+        'dark-tertiary': '#CAC6C3',
+        'dark-on-tertiary': '#32302F',
+        'dark-tertiary-container': '#121110',
+        'dark-on-tertiary-container': '#E5E2E1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5F5E5E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-1px', fontWeight: '600' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'result-update': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'result-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'result-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation (Shared Shell) -->
+    <header class="border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../landing-estimator/LandingEstimator.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">Minute</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../landing-estimator/LandingEstimator.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Estimator</a>
+          <a href="../route-breakdown/RouteBreakdown.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface border-b-2 border-light-primary pb-0.5">Route timeline</a>
+          <a href="../timing-factors/TimingFactors.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Timing factors</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../landing-estimator/LandingEstimator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">New estimate</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Route Summary & Live Condition Toggles -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Active route</span>
+              <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+                742 Valencia St → 415 Howard St
+              </h1>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">
+                2.1 mi · Medium order (3–5 items)
+              </p>
+            </div>
+
+            <!-- Interactive Condition Toggles -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Courier mode</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-group="courier" data-delta="0" type="button" aria-pressed="true" class="cond-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-md">Bike courier</span>
+                  </button>
+                  <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-group="courier" data-delta="2" type="button" aria-pressed="false" class="cond-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-md">Car courier (+2 min)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Time of day</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-group="window" data-delta="0" type="button" aria-pressed="true" class="cond-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-md">Dinner peak (5:30–8:30 PM)</span>
+                  </button>
+                  <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-group="window" data-delta="-4" type="button" aria-pressed="false" class="cond-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-md">Off-peak (-4 min)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Weather</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-group="weather" data-delta="0" type="button" aria-pressed="true" class="cond-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-md">Clear</span>
+                  </button>
+                  <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-group="weather" data-delta="4" type="button" aria-pressed="false" class="cond-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-md">Rain (+4 min)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="../landing-estimator/LandingEstimator.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_location_alt</span>
+                <span data-design-text-token="label-lg">Edit addresses</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <button id="copy-summary-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Copy summary</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Total ETA + Step-by-Step Timeline -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Summary Readout Card -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg w-full" aria-live="polite">
+              <header class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Door-to-door window</span>
+                  <div class="flex items-baseline gap-gutter-sm">
+                    <span id="tl-eta-range" data-design-text-token="mono-lg" class="font-mono text-mono-lg-mobile md:text-mono-lg text-light-on-surface tabular-nums">24–29</span>
+                    <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">min</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-start md:items-end gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Expected arrival</span>
+                  <span id="tl-eta-clock" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">~7:42 PM</span>
+                </div>
+              </header>
+
+              <div class="flex items-center gap-gutter-xs h-2 w-full" aria-hidden="true">
+                <div class="h-full rounded-full bg-light-primary w-5/12"></div>
+                <div class="h-full rounded-full bg-light-secondary w-5/12"></div>
+                <div class="h-full rounded-full bg-light-outline-variant w-2/12"></div>
+              </div>
+            </article>
+
+            <!-- Step-by-Step Timeline Card -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg w-full">
+              <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Step-by-step timeline</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">4 stages</span>
+              </header>
+
+              <ol class="flex flex-col gap-gutter-lg">
+                <li class="flex items-start gap-gutter-md">
+                  <span class="w-3 h-3 rounded-full bg-light-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Order confirmed</span>
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">0 min</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Kitchen receives ticket and assigns prep station.</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-gutter-md">
+                  <span class="w-3 h-3 rounded-full bg-light-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Kitchen preparation</span>
+                      <span id="tl-prep" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">12–15 min</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">3–5 items cooked, sealed, and staged for courier pickup.</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-gutter-md">
+                  <span class="w-3 h-3 rounded-full bg-light-secondary mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Courier transit</span>
+                      <span id="tl-transit" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">9–11 min · 2.1 mi</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Travel from Valencia St to Howard St accounting for intersections.</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-gutter-md">
+                  <span class="w-3 h-3 rounded-full border-2 border-light-primary bg-light-surface mt-1.5 shrink-0" aria-hidden="true"></span>
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. Doorstep handoff</span>
+                      <span id="tl-buffer" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">3 min</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Curb arrival, building access, and handoff at your door.</p>
+                  </div>
+                </li>
+              </ol>
+            </article>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer (Shared Shell) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Minute</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Honest food delivery time estimates.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const condChips = document.querySelectorAll('.cond-chip');
+      const etaRangeEl = document.getElementById('tl-eta-range');
+      const etaClockEl = document.getElementById('tl-eta-clock');
+      const prepEl = document.getElementById('tl-prep');
+      const transitEl = document.getElementById('tl-transit');
+      const copyBtn = document.getElementById('copy-summary-btn');
+
+      const deltas = { courier: 0, window: 0, weather: 0 };
+
+      function recalc() {
+        const extra = deltas.courier + deltas.window + deltas.weather;
+        const prepMin = Math.max(8, 12 + (deltas.window < 0 ? -2 : 0));
+        const prepMax = Math.max(10, 15 + (deltas.window < 0 ? -2 : 0));
+        const transitMin = Math.max(6, 9 + deltas.courier + deltas.weather + (deltas.window < 0 ? -2 : 0));
+        const transitMax = transitMin + 2;
+        const buffer = 3;
+
+        const totalMin = prepMin + transitMin + buffer;
+        const totalMax = prepMax + transitMax + buffer;
+
+        etaRangeEl.textContent = totalMin + '–' + totalMax;
+        prepEl.textContent = prepMin + '–' + prepMax + ' min';
+        transitEl.textContent = transitMin + '–' + transitMax + ' min · 2.1 mi';
+
+        const now = new Date();
+        const mid = Math.round((totalMin + totalMax) / 2);
+        const arrival = new Date(now.getTime() + mid * 60000);
+        const h = arrival.getHours();
+        const m = arrival.getMinutes();
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const dh = h % 12 === 0 ? 12 : h % 12;
+        const dm = m < 10 ? '0' + m : String(m);
+        etaClockEl.textContent = '~' + dh + ':' + dm + ' ' + ampm;
+      }
+
+      condChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const group = chip.getAttribute('data-group');
+          deltas[group] = parseInt(chip.getAttribute('data-delta'), 10);
+          document.querySelectorAll('.cond-chip[data-group="' + group + '"]').forEach(function (c) {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            c.setAttribute('data-component-id', isSelected ? 'chip-filter-selected' : 'chip-filter');
+            if (isSelected) {
+              c.classList.remove('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+              c.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            } else {
+              c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+              c.classList.add('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+            }
+          });
+          recalc();
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const label = copyBtn.querySelector('span');
+        label.textContent = 'Copied';
+        setTimeout(function () {
+          label.textContent = 'Copy summary';
+        }, 1500);
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- Minute — Food Delivery Time Estimator -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minute — Food Delivery Time Estimator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5F5E5E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E2E1',
+        'light-on-secondary-container': '#1C1B1B',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B1A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#C8C6C5',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#111111',
+        'dark-on-primary-container': '#E5E2E1',
+        'dark-secondary': '#C9C6C5',
+        'dark-on-secondary': '#313030',
+        'dark-secondary-container': '#484646',
+        'dark-on-secondary-container': '#E5E2E1',
+        'dark-tertiary': '#CAC6C3',
+        'dark-on-tertiary': '#32302F',
+        'dark-tertiary-container': '#121110',
+        'dark-on-tertiary-container': '#E5E2E1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5F5E5E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-1px', fontWeight: '600' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'result-update': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'result-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'result-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation -->
+    <header class="border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">Minute</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../landing-estimator/LandingEstimator.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface border-b-2 border-light-primary pb-0.5">Estimator</a>
+          <a href="../route-breakdown/RouteBreakdown.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Route timeline</a>
+          <a href="../timing-factors/TimingFactors.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Timing factors</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button id="nav-sample-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Try sample route</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Hero + Estimator -->
+    <main id="top" class="flex-1">
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Editorial Value Prop & Quick Presets -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+                Know when dinner arrives before you order.
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-secondary max-w-prose text-pretty">
+                Enter a pickup spot, your drop-off address, and order size to see a realistic door-to-door delivery window.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Quick sample routes</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: chip-action -->
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-preset-pickup="742 Valencia St, Mission" data-preset-dropoff="415 Howard St, SoMa" data-preset-miles="2.1" type="button" class="preset-route-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-md">Mission → SoMa (2.1 mi)</span>
+                </button>
+
+                <!-- COMPONENT: chip-action -->
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-preset-pickup="188 Bedford Ave, Williamsburg" data-preset-dropoff="92 Crosby St, SoHo" data-preset-miles="3.4" type="button" class="preset-route-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-md">Williamsburg → SoHo (3.4 mi)</span>
+                </button>
+
+                <!-- COMPONENT: chip-action -->
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-preset-pickup="3510 Sunset Blvd, Silver Lake" data-preset-dropoff="1620 Echo Park Ave, LA" data-preset-miles="1.6" type="button" class="preset-route-btn inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-md">Silver Lake → Echo Park (1.6 mi)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Estimator Form + Live ETA Readout -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Estimator Form Card -->
+            <!-- COMPONENT: card-outlined -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg w-full">
+              <form id="estimator-form" class="flex flex-col gap-gutter-md" novalidate>
+
+                <!-- Pickup + Swap + Drop-off -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pickup address</span>
+                    <div class="relative flex items-center">
+                      <span class="material-symbols-outlined text-title-md text-light-on-surface absolute left-4 pointer-events-none" aria-hidden="true">storefront</span>
+                      <input id="pickup-input" type="text" value="742 Valencia St, Mission" placeholder="Restaurant or kitchen street address" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-11 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:bg-light-surface focus:ring-1 focus:ring-light-primary">
+                    </div>
+                  </label>
+
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <span class="h-px flex-1 bg-light-outline-variant"></span>
+                    <!-- COMPONENT: button-icon -->
+                    <button id="swap-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Swap pickup and drop-off addresses" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+                    </button>
+                    <span class="h-px flex-1 bg-light-outline-variant"></span>
+                  </div>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Drop-off address</span>
+                    <div class="relative flex items-center">
+                      <span class="material-symbols-outlined text-title-md text-light-on-surface absolute left-4 pointer-events-none" aria-hidden="true">location_on</span>
+                      <input id="dropoff-input" type="text" value="415 Howard St, SoMa" placeholder="Your street address or building" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-11 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:bg-light-surface focus:ring-1 focus:ring-light-primary">
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Order Size Selector -->
+                <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Order size</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Order size">
+                    <!-- COMPONENT: chip-filter -->
+                    <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-size="small" type="button" aria-pressed="false" class="size-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                      <span data-design-text-token="label-md">Small (1–2 items)</span>
+                    </button>
+
+                    <!-- COMPONENT: chip-filter-selected -->
+                    <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-size="medium" type="button" aria-pressed="true" class="size-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                      <span data-design-text-token="label-md">Medium (3–5 items)</span>
+                    </button>
+
+                    <!-- COMPONENT: chip-filter -->
+                    <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-size="large" type="button" aria-pressed="false" class="size-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                      <span data-design-text-token="label-md">Large (6+ items)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Primary Action Row -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm pt-gutter-sm">
+                  <!-- COMPONENT: button-with-icon -->
+                  <button id="calculate-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full sm:flex-1 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-lg">Estimate delivery</span>
+                  </button>
+
+                  <!-- COMPONENT: button-secondary -->
+                  <button id="reset-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-lg">Reset route</span>
+                  </button>
+                </div>
+              </form>
+            </article>
+
+            <!-- Live ETA Result Card -->
+            <!-- COMPONENT: card-outlined -->
+            <article id="result-card" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg w-full transition-opacity duration-result-update ease-result-update" aria-live="polite">
+              <header class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Estimated delivery window</span>
+                  <div class="flex items-baseline gap-gutter-sm">
+                    <span id="eta-range" data-design-text-token="mono-lg" class="font-mono text-mono-lg-mobile md:text-mono-lg text-light-on-surface tabular-nums">24–29</span>
+                    <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">min</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-start md:items-end gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Expected arrival</span>
+                  <span id="eta-clock" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">~7:42 PM</span>
+                </div>
+              </header>
+
+              <!-- Minimal Monochrome Proportion Bar -->
+              <div class="flex items-center gap-gutter-xs h-2 w-full" aria-hidden="true">
+                <div id="bar-prep" class="h-full rounded-full bg-light-primary w-5/12"></div>
+                <div id="bar-transit" class="h-full rounded-full bg-light-secondary w-5/12"></div>
+                <div id="bar-buffer" class="h-full rounded-full bg-light-outline-variant w-2/12"></div>
+              </div>
+
+              <!-- 3-Part Breakdown -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-xs border-t border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Kitchen prep</span>
+                  <span id="prep-time" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">12–15 min</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Courier transit</span>
+                  <span id="transit-time" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">9–11 min · 2.1 mi</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Drop-off buffer</span>
+                  <span id="buffer-time" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">3 min</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- How Minute Estimates Time -->
+      <section id="how-it-works" class="border-t border-light-outline-variant bg-light-surface">
+        <div id="live-factors" class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Built on three real-world variables
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+              Every estimate separates kitchen preparation from street travel so you know where the minutes go.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-filled -->
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">restaurant</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Order volume</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+                Prep time scales from 8 minutes for single-item pickups up to 22 minutes for large family orders.
+              </p>
+            </article>
+
+            <!-- COMPONENT: card-filled -->
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">two_wheeler</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Street distance</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+                Courier transit is modeled around city bike and car speeds, intersections, and evening traffic flow.
+              </p>
+            </article>
+
+            <!-- COMPONENT: card-filled -->
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">door_front</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Building handoff</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+                Includes a steady 3-minute buffer for curb parking, elevator waits, and handoff at your door.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Minute</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Honest food delivery time estimates.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('estimator-form');
+      const pickupInput = document.getElementById('pickup-input');
+      const dropoffInput = document.getElementById('dropoff-input');
+      const swapBtn = document.getElementById('swap-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const navSampleBtn = document.getElementById('nav-sample-btn');
+      const sizeChips = document.querySelectorAll('.size-chip');
+      const presetBtns = document.querySelectorAll('.preset-route-btn');
+
+      const resultCard = document.getElementById('result-card');
+      const etaRangeEl = document.getElementById('eta-range');
+      const etaClockEl = document.getElementById('eta-clock');
+      const prepTimeEl = document.getElementById('prep-time');
+      const transitTimeEl = document.getElementById('transit-time');
+      const bufferTimeEl = document.getElementById('buffer-time');
+
+      let currentSize = 'medium';
+      let currentMiles = 2.1;
+
+      const sizeConfig = {
+        small: { prepMin: 8, prepMax: 10 },
+        medium: { prepMin: 12, prepMax: 15 },
+        large: { prepMin: 18, prepMax: 22 }
+      };
+
+      function estimateMilesFromAddresses(a, b) {
+        const str = (a + '|' + b).trim();
+        if (!str) return 2.1;
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = (hash * 31 + str.charCodeAt(i)) % 45;
+        }
+        return Number((1.1 + (hash / 10)).toFixed(1));
+      }
+
+      function updateEstimate(miles) {
+        const prep = sizeConfig[currentSize];
+        const transitMin = Math.max(5, Math.round(miles * 4.2));
+        const transitMax = transitMin + Math.max(2, Math.round(miles * 0.9));
+        const buffer = 3;
+
+        const totalMin = prep.prepMin + transitMin + buffer;
+        const totalMax = prep.prepMax + transitMax + buffer;
+
+        const now = new Date();
+        const midMinutes = Math.round((totalMin + totalMax) / 2);
+        const arrival = new Date(now.getTime() + midMinutes * 60000);
+        const hours = arrival.getHours();
+        const mins = arrival.getMinutes();
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        const displayHour = hours % 12 === 0 ? 12 : hours % 12;
+        const displayMin = mins < 10 ? '0' + mins : String(mins);
+
+        resultCard.classList.add('opacity-60');
+        setTimeout(function () {
+          etaRangeEl.textContent = totalMin + '–' + totalMax;
+          etaClockEl.textContent = '~' + displayHour + ':' + displayMin + ' ' + ampm;
+          prepTimeEl.textContent = prep.prepMin + '–' + prep.prepMax + ' min';
+          transitTimeEl.textContent = transitMin + '–' + transitMax + ' min · ' + miles.toFixed(1) + ' mi';
+          bufferTimeEl.textContent = buffer + ' min';
+          resultCard.classList.remove('opacity-60');
+        }, 100);
+      }
+
+      sizeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentSize = chip.getAttribute('data-size');
+          sizeChips.forEach(function (c) {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            c.setAttribute('data-component-id', isSelected ? 'chip-filter-selected' : 'chip-filter');
+            if (isSelected) {
+              c.classList.remove('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+              c.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            } else {
+              c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+              c.classList.add('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+            }
+          });
+          updateEstimate(currentMiles);
+        });
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pickupInput.value = btn.getAttribute('data-preset-pickup');
+          dropoffInput.value = btn.getAttribute('data-preset-dropoff');
+          currentMiles = parseFloat(btn.getAttribute('data-preset-miles'));
+          updateEstimate(currentMiles);
+        });
+      });
+
+      navSampleBtn.addEventListener('click', function () {
+        pickupInput.value = '188 Bedford Ave, Williamsburg';
+        dropoffInput.value = '92 Crosby St, SoHo';
+        currentMiles = 3.4;
+        updateEstimate(currentMiles);
+      });
+
+      swapBtn.addEventListener('click', function () {
+        const temp = pickupInput.value;
+        pickupInput.value = dropoffInput.value;
+        dropoffInput.value = temp;
+        updateEstimate(currentMiles);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        pickupInput.value = '';
+        dropoffInput.value = '';
+        currentMiles = 2.1;
+        etaRangeEl.textContent = '—';
+        etaClockEl.textContent = 'Enter addresses';
+        prepTimeEl.textContent = sizeConfig[currentSize].prepMin + '–' + sizeConfig[currentSize].prepMax + ' min';
+        transitTimeEl.textContent = '—';
+        bufferTimeEl.textContent = '3 min';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        currentMiles = estimateMilesFromAddresses(pickupInput.value, dropoffInput.value);
+        updateEstimate(currentMiles);
+      });
+    })();
+  </script>
+
+
+</body></html>
