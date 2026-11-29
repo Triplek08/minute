@@ -26,6 +26,7 @@ DEFAULT_DATA = ROOT / "data" / "raw" / "Food_Delivery_Times.csv"
 DEFAULT_ARTIFACT = ROOT / "models" / "delivery_time_model.joblib"
 DEFAULT_REPORT = ROOT / "reports" / "model_metrics.json"
 RANDOM_STATE = 42
+SAMPLE_PREDICTION_ROWS = 10
 
 
 def load_dataset(path: str | Path = DEFAULT_DATA) -> pd.DataFrame:
@@ -48,7 +49,10 @@ def load_dataset(path: str | Path = DEFAULT_DATA) -> pd.DataFrame:
     return frame
 
 
-def build_preprocessor() -> ColumnTransformer:
+def build_preprocessor(
+    numeric_columns: tuple[str, ...] = NUMERIC_FEATURES,
+    categorical_columns: tuple[str, ...] = CATEGORICAL_FEATURES,
+) -> ColumnTransformer:
     numeric = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),
@@ -63,8 +67,8 @@ def build_preprocessor() -> ColumnTransformer:
     )
     return ColumnTransformer(
         transformers=[
-            ("numeric", numeric, list(NUMERIC_FEATURES)),
-            ("categorical", categorical, list(CATEGORICAL_FEATURES)),
+            ("numeric", numeric, list(numeric_columns)),
+            ("categorical", categorical, list(categorical_columns)),
         ],
         remainder="drop",
     )
@@ -84,21 +88,46 @@ def score_predictions(actual: pd.Series, predicted: np.ndarray) -> dict[str, flo
     }
 
 
-def train(
-    data_path: str | Path = DEFAULT_DATA,
-    artifact_path: str | Path = DEFAULT_ARTIFACT,
-    report_path: str | Path = DEFAULT_REPORT,
-) -> dict[str, Any]:
-    """Select a model on validation data, then evaluate once on held-out test data."""
-    data = load_dataset(data_path)
-    X, y = data.loc[:, FEATURES], data[TARGET]
-
+def split_rows(X: pd.DataFrame, y: pd.Series) -> dict[str, tuple[pd.DataFrame, pd.Series]]:
+    """Split the rows into 640 for training, 160 for validation and 200 for the final test."""
     X_train_val, X_test, y_train_val, y_test = train_test_split(
         X, y, test_size=0.20, random_state=RANDOM_STATE
     )
     X_train, X_validation, y_train, y_validation = train_test_split(
         X_train_val, y_train_val, test_size=0.1875, random_state=RANDOM_STATE
     )
+    return {
+        "train": (X_train, y_train),
+        "validation": (X_validation, y_validation),
+        "train_and_validation": (X_train_val, y_train_val),
+        "test": (X_test, y_test),
+    }
+
+
+def file_name(model_name: str) -> str:
+    """'Tuned Random Forest' -> 'tuned_random_forest'."""
+    return model_name.lower().replace(" ", "_")
+
+
+def train(
+    data_path: str | Path = DEFAULT_DATA,
+    artifact_path: str | Path = DEFAULT_ARTIFACT,
+    report_path: str | Path = DEFAULT_REPORT,
+) -> dict[str, Any]:
+    """Select a model on validation data, then evaluate once on held-out test data."""
+    artifact_path = Path(artifact_path)
+    report_path = Path(report_path)
+    artifact_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+
+    data = load_dataset(data_path)
+    X, y = data.loc[:, FEATURES], data[TARGET]
+
+    parts = split_rows(X, y)
+    X_train, y_train = parts["train"]
+    X_validation, y_validation = parts["validation"]
+    X_train_val, y_train_val = parts["train_and_validation"]
+    X_test, y_test = parts["test"]
 
     candidates: dict[str, Pipeline] = {
         "Linear Regression": build_pipeline(LinearRegression()),
@@ -135,6 +164,20 @@ def train(
 
     selected_name = min(validation_scores, key=lambda name: validation_scores[name]["mae_minutes"])
     selected_model = candidates[selected_name]
+
+    # Keep every trained model, a table comparing them, and a few example
+    # predictions. These use the validation rows, so the test rows stay unseen.
+    sample_rows = X_validation.head(SAMPLE_PREDICTION_ROWS)
+    samples = sample_rows.copy()
+    samples["Actual_Delivery_Time_min"] = y_validation.head(SAMPLE_PREDICTION_ROWS)
+    for name, model in candidates.items():
+        joblib.dump(model, artifact_path.parent / f"{file_name(name)}.joblib")
+        samples[f"{name} prediction"] = model.predict(sample_rows).round(1)
+    samples.to_csv(report_path.parent / "sample_predictions.csv", index=False)
+
+    comparison = pd.DataFrame(validation_scores).T.rename_axis("model").sort_values("mae_minutes").round(3)
+    comparison["selected"] = comparison.index == selected_name
+    comparison.to_csv(report_path.parent / "model_comparison.csv")
     # Keep the untouched test set out of selection and tuning. Refit the chosen
     # pipeline on train+validation data, then score once on the held-out test.
     selected_model.fit(X_train_val, y_train_val)
@@ -151,10 +194,6 @@ def train(
         "test_rows": int(len(X_test)),
         "random_state": RANDOM_STATE,
     }
-    artifact_path = Path(artifact_path)
-    report_path = Path(report_path)
-    artifact_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(artifact, artifact_path)
 
     report = {
