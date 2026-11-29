@@ -2,7 +2,7 @@
 
 ## Where the data comes from
 
-The original file is `data/raw/Food_Delivery_Times.csv`. It has 1,000 rows. The cleaned version is in `data/processed/`. The older split files are in `data/legacy_splits/`; the app does not use those files.
+The original file is `data/raw/Food_Delivery_Times.csv`. It has 1,000 rows. The cleaned version is in `data/processed/`, next to a copy with extra columns (see [features.md](features.md)). The older split files are in `data/legacy_splits/`; the app does not use those files.
 
 ## Columns
 
@@ -30,6 +30,6 @@ The cleaned file has 1,000 rows with no missing values. The raw and cleaned file
 
 ## Things the data does not tell us
 
-The file does not contain a date, address, map location, restaurant, order size, or live weather and traffic reading. The app cannot use those things. It asks for distance and other conditions directly.
+The file does not contain a date, address, map location, restaurant, order size, or live weather and traffic reading. The model cannot learn from those things. The app's screens ask for addresses and an order size, so the app turns them into a distance and a preparation time first (see [screens.md](screens.md)).
 
-Long delivery times are not removed automatically. Some could be unusual but still real, so they are left in the data unless there is a reason to correct them.
+Long delivery times are not removed automatically. Six orders took unusually long (122 to 153 minutes). All six are long trips, so they look real and are left in the data. `python -m src.features` lists them.

@@ -28,9 +28,19 @@ The models are compared on the 160 checking rows. The one with the lowest MAE is
 
 The scores are saved to `reports/model_metrics.json`. Check that file after training; scores can change if the data or code changes.
 
+Training also saves `reports/model_comparison.csv`, a table of the three models' scores on the checking rows, and `reports/sample_predictions.csv`, ten example orders with the real delivery time next to each model's prediction.
+
+In the last run, linear regression had the lowest MAE on the checking rows (6.16 minutes, against 7.19 and 7.23 for the two random forests), so it was chosen. On the 200 test rows its MAE was 6.06 minutes, its RMSE was 8.95 minutes, and its R-squared was 0.82.
+
 ## Saved model
 
 Training saves the chosen model and its data-preparation steps to `models/delivery_time_model.joblib`. The app loads this file and sends it the seven order details. If the columns, data, or preparation steps change, train the model again.
+
+Each trained model is also saved on its own: `models/linear_regression.joblib`, `models/random_forest.joblib`, and `models/tuned_random_forest.joblib`. These were trained on the 640 training rows.
+
+## Extra columns
+
+Four extra columns made from the original ones were also tried. They did not lower the error on the checking rows, so the model keeps the seven original inputs. The details are in [features.md](features.md).
 
 ## Repeating the result
 

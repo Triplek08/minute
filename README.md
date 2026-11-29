@@ -1,12 +1,14 @@
 # Minute - Food Delivery Time Estimator
 
-Minute estimates how long a food delivery may take. It uses the distance, weather, traffic level, time of day, vehicle type, food preparation time, and courier experience from the order.
+Minute estimates how long a food delivery may take. It uses the delivery distance, weather, traffic level, time of day, vehicle type, food preparation time, and courier experience.
 
-The app uses a model trained on the delivery data in this repository. It does not find routes from addresses or check live traffic. Enter the distance in kilometres and choose the other details yourself.
+The estimate comes from a model trained on the delivery data in this repository. The app is built with Streamlit and shows the three screens from the Minute design exactly as they were supplied.
+
+![The Estimator screen](docs/screenshots/estimator.png)
 
 ## Run the app
 
-You need Python 3.10, 3.11, or 3.12. In Windows PowerShell, open this folder and run:
+You need Python 3.10, 3.11, or 3.12 and an internet connection. In Windows PowerShell, open this folder and run:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -16,9 +18,11 @@ python -m src.train
 python -m streamlit run app.py
 ```
 
+On macOS or Linux, the first two lines are `python3 -m venv .venv` and `source .venv/bin/activate`. The rest is the same.
+
 Streamlit will show a local web address, usually http://localhost:8501. Open it in your browser.
 
-The training step saves the model in `models/delivery_time_model.joblib` and its scores in `reports/model_metrics.json`. These files can be made again by running the training command.
+The training step saves the chosen model in `models/delivery_time_model.joblib` and its scores in `reports/model_metrics.json`. It also saves each trained model, a table comparing them, and ten example predictions. If you skip the training step, the app trains the model itself the first time it opens.
 
 To run the tests, use:
 
@@ -28,19 +32,39 @@ python -m pytest -q
 
 GitHub Actions also runs the training command and tests when a change is pushed to the repository.
 
+## Using the app
+
+The app has three screens. The links at the top move between them.
+
+**Estimator.** Pick a sample route or type a pickup and drop-off address, choose the order size, and press **Estimate delivery**. The card below shows the delivery window, the expected arrival time, and how the minutes are shared between the kitchen, the trip, and the handoff at the door.
+
+**Route timeline.** Shows the same estimate step by step. The chips change the courier (bike or car), the time of day (dinner peak or off-peak), and the weather (clear or rain). Each change asks the model for a new estimate. The number in brackets on a chip is what the model says that choice adds or removes.
+
+**Timing factors.** An explanation page from the design. Its text and figures are the design's own wording and are not worked out by the model.
+
+How the screens use the model is explained in [docs/screens.md](docs/screens.md).
+
 ## Files in this project
 
-`app.py` - The Streamlit app that takes order details and shows an estimate.
+`app.py` - The Streamlit app. It shows the screens and answers them with the model.
+
+`frontend/` - The three Minute screens (`index.html`) and the script that connects their buttons to the app (`minute.js`).
 
 `src/schema.py` - The column names used by the model.
 
 `src/train.py` - Prepares the data, trains a few models, compares them, and saves the best one.
 
-`src/predict.py` - Loads the saved model and uses it to make a delivery-time estimate.
+`src/predict.py` - Loads the saved model and uses it to make delivery-time estimates.
+
+`src/estimate.py` - Changes the choices made on the screens into the model's inputs and builds the answer the screens show.
+
+`src/geo.py` - Finds the road distance between two typed addresses.
+
+`src/features.py` - Makes extra columns from the data and checks which inputs matter most.
 
 `data/raw/` - The original delivery dataset with 1,000 rows.
 
-`data/processed/` - A cleaned copy of the dataset.
+`data/processed/` - A cleaned copy of the dataset, and a copy with the extra columns.
 
 `data/legacy_splits/` - Earlier training and test files from the project.
 
@@ -48,7 +72,7 @@ GitHub Actions also runs the training command and tests when a change is pushed 
 
 `design/` - The HTML design for the Minute app.
 
-`tests/` - Checks for the data, model, and app.
+`tests/` - Checks for the data, model, screens, and app.
 
 `docs/` - More notes about how the app and model work.
 
@@ -70,7 +94,9 @@ More details are in [docs/modeling.md](docs/modeling.md).
 
 ## App design
 
-The app uses a simple black-and-white style based on the Minute design file. The dataset does not include order size, so the app asks for food preparation time instead. It asks for distance directly because the project does not have a map or route service. The estimate is not a guaranteed delivery time.
+The screens are the supplied Minute design, copied without changes. A test compares them with `design/Minute_UI_reference.html` and fails if they differ. Only the numbers on the screens change, because they now come from the model.
+
+The design asks for addresses and an order size, while the model needs a distance and a preparation time. The app finds the road distance between the two addresses and uses the preparation time that matches the order size. The estimate is not a guaranteed delivery time.
 
 ## Earlier project files
 
@@ -78,13 +104,18 @@ The notebooks and CSV files show earlier steps of the project. The original Dave
 
 ## More project notes
 
-- [How the app is set up](docs/architecture.md)
+- [How the project works](docs/architecture.md)
+- [How the screens use the model](docs/screens.md)
 - [What is in the data](docs/data.md)
+- [Extra columns and which inputs matter most](docs/features.md)
 - [How the models are trained and checked](docs/modeling.md)
 - [Why these tools were used](docs/decisions.md)
 - [What the estimate cannot tell you](docs/limitations.md)
+- [Test results](docs/testing.md)
 - [Project work notes](docs/team-work.md)
 
-## Dataset and design
+## Dataset, design, and map data
 
 The dataset and design were provided for this project. Check that you have permission to share them before reusing them elsewhere. No software license has been added yet.
+
+Typed addresses are looked up with OpenStreetMap services (Nominatim and OSRM). Map data © OpenStreetMap contributors.
