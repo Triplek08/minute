@@ -1,4 +1,4 @@
-"""Input validation and inference helpers shared by the Streamlit app."""
+"""Load the saved model and make delivery-time estimates."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from src.schema import FEATURES
 def load_artifact(path: str | Path) -> dict[str, Any]:
     artifact = joblib.load(path)
     if not isinstance(artifact, dict) or "model" not in artifact:
-        raise ValueError("The model file is invalid. Rebuild it with `python -m src.train`.")
+        raise ValueError("The model file is invalid. Rebuild it with python -m src.train.")
     return artifact
 
 
