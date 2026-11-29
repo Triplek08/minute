@@ -1,23 +1,23 @@
-# Technology and design decisions
+# Why these tools and choices were used
 
-| Choice | Reason |
-| --- | --- |
-| Python | Matches the team's notebooks and the machine-learning ecosystem already used. |
-| Pandas | Reads and validates the tabular CSV and forms feature frames for the model. |
-| scikit-learn `Pipeline` and `ColumnTransformer` | Keep imputation, encoding, scaling, and prediction together; prevent train/test preprocessing drift. |
-| Linear Regression baseline | Simple, interpretable reference that tests whether a mostly linear relationship is sufficient. |
-| Random Forest Regressor | Captures nonlinear interactions without requiring manual feature scaling for tree splits. |
-| Cross-validation plus a separate validation split | Tune candidate forests without consulting the final test set and choose candidates before the final evaluation. |
-| MAE for selection | States the typical absolute error directly in minutes; RMSE and R² remain supporting metrics. |
-| Streamlit | Provides a runnable Python UI with a short setup path and no separate frontend build system. |
-| Joblib artifact | Saves the fitted preprocessing and estimator as one deployable Python object. |
-| GitHub Actions | Repeats training and checks on every push and pull request. |
-| Monochrome Minute design | Follows the supplied HTML: restrained color, generous spacing, rounded surfaces, typographic ETA, factor explanations. |
+- **Python:** The notebooks and the app use Python.
+- **Pandas:** It reads the CSV and lets the code work with the data.
+- **scikit-learn:** It is used to prepare the data, train the models, and compare their results.
+- **Linear regression:** This is a simple first model to compare against.
+- **Random forest:** This gives us another model that can learn more complicated patterns from the data.
+- **MAE:** We use this as the main score because it is easy to explain in minutes. We also save RMSE and R-squared.
+- **Streamlit:** It makes the form for trying out the model in a browser.
+- **Joblib:** It saves the trained model so the app can load it.
+- **GitHub Actions:** It runs the training and tests after a code change is pushed.
 
-## Changes from earlier work
+The app uses the black-and-white style from the Minute design file. It asks for preparation time because there is no order-size column in the dataset. It asks for distance directly because the project does not calculate a route from an address.
 
-The team cleaning notebook split before filling missing values and created one-hot CSVs; the general intent was good. But separate hand-generated splits are easy to mismatch with the model, and app inference would need to recreate their exact dummy-column order. The canonical workflow now fits all preprocessing within the estimator pipeline and saves that pipeline.
+## Changes from the earlier files
 
-The Member 7 notebook uses `TARGET_COLUMN = "Delivery_Time"`; the actual file uses `Delivery_Time_min`. It also selected the recommended model using test MAE, which uses the test set for model selection. The canonical script corrects the target name via a shared schema and chooses on validation MAE before a single final test evaluation.
+The cleaning notebook fills missing values before it splits the data. That can let information from the checking rows affect training. The current training code splits first and learns how to fill the missing values from training rows.
 
-The supplied UI reference hashes typed address strings into a pseudo-distance and estimates the rest with fixed arithmetic. That is useful as a visual prototype but is not a route calculation or trained prediction. The implemented UI accepts the actual dataset fields and calls the saved model. Its order-size tiers are also replaced with preparation time because the data contains no item counts.
+The older split CSVs have categories already changed into number columns. The app does not use them, because the columns could be different from the ones the model expects. Instead, the saved model includes the steps to prepare its inputs.
+
+The original Member 7 notebook uses the target name `Delivery_Time`, while the CSV uses `Delivery_Time_min`. It also uses the test results to choose a model. The training script uses the checking rows to choose a model and saves the test rows for the final score.
+
+The HTML design shows an address being changed into an estimated distance. That is only a visual example and does not calculate a real route. The app asks for distance and uses the trained model to make its estimate.
