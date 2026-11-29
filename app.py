@@ -6,6 +6,7 @@ answers every estimate they ask for with the trained model.
 Run it with:  streamlit run app.py
 """
 
+import mimetypes
 from pathlib import Path
 
 import streamlit as st
@@ -14,6 +15,11 @@ import streamlit.components.v1 as components
 from src.estimate import DEFAULT_REQUEST, answer
 from src.predict import load_artifact
 from src.train import train
+
+# Some Windows computers report the wrong file type for .js and .html files.
+# A browser will not load the screens then, so the right types are set here.
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("text/html", ".html")
 
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "models" / "delivery_time_model.joblib"

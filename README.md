@@ -8,29 +8,72 @@ The estimate comes from a model trained on the delivery data in this repository.
 
 ## Run the app
 
-You need Python 3.10, 3.11, or 3.12 and an internet connection. In Windows PowerShell, open this folder and run:
+You need Python 3.10 or newer and an internet connection. Any newer version works, so you do not need a particular one.
+
+### Step 1: Get the project
+
+On the repository page, click the green **Code** button, then **Download ZIP**. Right-click the downloaded file and choose **Extract All**. Open the extracted folder until you can see `app.py` and `run_app.bat`. This is the project folder.
+
+If you use Git, you can run `git clone https://github.com/leviXD-cmd/minute.git` instead.
+
+### Step 2 on Windows: the easy way
+
+Double-click **`run_app.bat`** in the project folder. If Windows asks whether you want to run it, choose **Run**.
+
+The first time, it installs what the app needs and trains the model. This takes a few minutes. After that the app opens in your browser. Next time it starts straight away.
+
+### Step 2 on Windows: by hand
+
+The commands must be run **inside the project folder**. The easiest way to get there: open the project folder in File Explorer, click the address bar at the top, type `powershell`, and press Enter.
+
+Check the line you are typing on. It should end with the project folder's name, for example `minute-main>`. If it ends with `System32>`, you are in the wrong place.
+
+Then run these four lines, one at a time:
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-python -m src.train
-python -m streamlit run app.py
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m src.train
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-On macOS or Linux, the first two lines are `python3 -m venv .venv` and `source .venv/bin/activate`. The rest is the same.
+### Step 2 on macOS or Linux
 
-Streamlit will show a local web address, usually http://localhost:8501. Open it in your browser.
+Open a terminal in the project folder and run:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m src.train
+.venv/bin/python -m streamlit run app.py
+```
+
+### What happens next
+
+Streamlit shows a local web address, usually http://localhost:8501, and opens it in your browser. The first time, Streamlit may ask for your email. Just press Enter to skip it.
 
 The training step saves the chosen model in `models/delivery_time_model.joblib` and its scores in `reports/model_metrics.json`. It also saves each trained model, a table comparing them, and ten example predictions. If you skip the training step, the app trains the model itself the first time it opens.
 
-To run the tests, use:
+### If it does not start
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| `No suitable Python runtime found` | The command asked for one exact Python version, and you have a different one. | Use `py -m venv .venv`, with no version number. |
+| `Could not open requirements file`, `No module named 'src'`, or `File does not exist: app.py` | PowerShell is not in the project folder. | Open PowerShell in the project folder as shown above. Type `dir` and check that `app.py` is in the list. |
+| `Activate.ps1 is not recognized`, or `running scripts is disabled on this system` | These come from an activate step in older instructions. | Skip that step. The commands above do not need it. |
+| `py is not recognized` | Python is not installed. | Install it from https://www.python.org/downloads/ and tick **Add python.exe to PATH** in the installer. Then open a new PowerShell window. |
+| `No module named streamlit` | The install line did not finish. | Run the `pip install` line again from the project folder. |
+| The app opens but looks plain, with no fonts or spacing | There is no internet connection. | Connect to the internet and refresh the page. |
+
+### Run the tests
 
 ```powershell
-python -m pytest -q
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-GitHub Actions also runs the training command and tests when a change is pushed to the repository.
+On macOS or Linux, use `.venv/bin/python -m pytest -q`.
+
+GitHub Actions also trains the model and runs the tests on Linux and Windows when a change is pushed to the repository.
 
 ## Using the app
 
@@ -47,6 +90,8 @@ How the screens use the model is explained in [docs/screens.md](docs/screens.md)
 ## Files in this project
 
 `app.py` - The Streamlit app. It shows the screens and answers them with the model.
+
+`run_app.bat` - Double-click this on Windows to set up and start the app.
 
 `frontend/` - The three Minute screens (`index.html`) and the script that connects their buttons to the app (`minute.js`).
 
