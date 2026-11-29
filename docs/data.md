@@ -1,27 +1,35 @@
-# Data dictionary and quality
+# About the data
 
-## Source
+## Where the data comes from
 
-`data/raw/Food_Delivery_Times.csv` is the supplied 1,000-row dataset. The project retains the source file unchanged. The cleaning notebook's output is kept in `data/processed/`; pre-encoded split files are kept in `data/legacy_splits/` for provenance and are not used in app inference.
+The original file is `data/raw/Food_Delivery_Times.csv`. It has 1,000 rows. The cleaned version is in `data/processed/`. The older split files are in `data/legacy_splits/`; the app does not use those files.
 
-| Column | Meaning | Model role | Notes |
-| --- | --- | --- | --- |
-| `Order_ID` | Order identifier | Excluded | Identifier only; not a predictive input. |
-| `Distance_km` | Delivery distance in kilometres | Numeric feature | Must be positive. |
-| `Weather` | Weather category | Categorical feature | Supplied categories include Clear, Windy, Rainy, Foggy, Snowy; missing values are imputed. |
-| `Traffic_Level` | Traffic category | Categorical feature | Low, Medium, High; missing values are imputed. |
-| `Time_of_Day` | Broad time period | Categorical feature | Morning, Afternoon, Evening, Night; missing values are imputed. |
-| `Vehicle_Type` | Courier vehicle class | Categorical feature | Bike, Scooter, Car. |
-| `Preparation_Time_min` | Order preparation time in minutes | Numeric feature | Used as observed; not inferred from order size. |
-| `Courier_Experience_yrs` | Courier experience in years | Numeric feature | Missing values are median-imputed. |
-| `Delivery_Time_min` | Observed delivery duration in minutes | Target | Must be positive and numeric. |
+## Columns
 
-## Observed quality checks
+| Column | What it means | How it is used |
+| --- | --- | --- |
+| `Order_ID` | An order number | Not used by the model |
+| `Distance_km` | Delivery distance in kilometres | Number input |
+| `Weather` | Weather during delivery | Category input |
+| `Traffic_Level` | Traffic level: Low, Medium, or High | Category input |
+| `Time_of_Day` | Morning, Afternoon, Evening, or Night | Category input |
+| `Vehicle_Type` | Bike, Scooter, or Car | Category input |
+| `Preparation_Time_min` | Time spent preparing the order | Number input |
+| `Courier_Experience_yrs` | Courier's experience in years | Number input |
+| `Delivery_Time_min` | Actual time taken for delivery | Value the model predicts |
 
-The raw dataset has 1,000 rows, no duplicate rows when comparing the feature/target values without `Order_ID`, no missing target, and 30 missing values each in `Weather`, `Traffic_Level`, `Time_of_Day`, and `Courier_Experience_yrs` (3% of rows per field). The supplied cleaned file has 1,000 rows and no missing fields. Raw and cleaned records are not treated as additional independent observations.
+Weather values include Clear, Windy, Rainy, Foggy, and Snowy.
 
-The training loader drops `Order_ID`, rejects absent required columns, drops rows whose target cannot be parsed, rejects non-positive target/distance values, and removes duplicate rows based on predictors plus target. Missing predictor values remain for the pipeline's train-fitted imputers.
+## Checks and missing values
 
-## Outliers and data limits
+The raw file has 1,000 rows and no missing delivery-time values. There are 30 missing values in each of Weather, Traffic_Level, Time_of_Day, and Courier_Experience_yrs. The training code fills missing number values with the median and missing category values with the most common value. It learns these values from training rows only.
 
-The project does not remove long delivery times as outliers by default: unusually long deliveries may be valid and matter to evaluation. Validate the source before changing this policy. The dataset has no timestamps, coordinates, order-item counts, restaurant identifiers, or live traffic readings. The model cannot estimate route distance from addresses or explain kitchen time by item volume.
+The code also checks that the needed columns are present, removes duplicate orders based on the input and delivery-time columns, and rejects delivery times or distances that are zero or below. The order number is removed before training because it does not help predict the time.
+
+The cleaned file has 1,000 rows with no missing values. The raw and cleaned files are different versions of the same orders, so they should not be combined as if they were separate orders.
+
+## Things the data does not tell us
+
+The file does not contain a date, address, map location, restaurant, order size, or live weather and traffic reading. The app cannot use those things. It asks for distance and other conditions directly.
+
+Long delivery times are not removed automatically. Some could be unusual but still real, so they are left in the data unless there is a reason to correct them.
