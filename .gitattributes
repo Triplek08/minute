@@ -1,0 +1,2 @@
+# Windows needs these line endings to run the file correctly.
+*.bat -text
