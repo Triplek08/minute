@@ -1,4 +1,4 @@
-"""Streamlit UI for Minute, the delivery-time estimator."""
+"""The page where users enter an order and get a delivery-time estimate."""
 
 from pathlib import Path
 
