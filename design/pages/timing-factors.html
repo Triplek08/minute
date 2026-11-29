@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minute — Timing Factors &amp; Peak Hours</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1B1B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5F5E5E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E2E1',
+        'light-on-secondary-container': '#1C1B1B',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B1A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#C8C6C5',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#313030',
+        'dark-primary-container': '#111111',
+        'dark-on-primary-container': '#E5E2E1',
+        'dark-secondary': '#C9C6C5',
+        'dark-on-secondary': '#313030',
+        'dark-secondary-container': '#484646',
+        'dark-on-secondary-container': '#E5E2E1',
+        'dark-tertiary': '#CAC6C3',
+        'dark-on-tertiary': '#32302F',
+        'dark-tertiary-container': '#121110',
+        'dark-on-tertiary-container': '#E5E2E1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5F5E5E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-1px', fontWeight: '600' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'result-update': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'result-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'result-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation (Shared Shell) -->
+    <header class="border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="/" class="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">Minute</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="/" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Estimator</a>
+          <a href="/route-breakdown" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-on-surface transition-colors duration-state-change">Route timeline</a>
+          <a href="/timing-factors" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface border-b-2 border-light-primary pb-0.5">Timing factors</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Open estimator</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+
+        <!-- Page Intro -->
+        <div class="flex flex-col gap-gutter-md max-w-prose">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            How delivery minutes add up.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-secondary text-pretty">
+            Minute separates kitchen volume, street distance, and peak-hour demand so every estimate reflects real city conditions.
+          </p>
+        </div>
+
+        <!-- Two-Column Comparison: Order Size & Peak Hours -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Order Size Tiers -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg h-full">
+            <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Order size prep tiers</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Base kitchen time before courier pickup.</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Small (1–2 items)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Single bowl, sandwich, or coffee</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8–10 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Medium (3–5 items)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Dinner for two with sides</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">12–15 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Large (6+ items)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Group or family-style spread</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">18–22 min</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Daily Demand Windows -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg h-full">
+            <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Daily demand windows</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Typical ticket queue and street congestion.</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Lunch rush (11:30 AM–1:30 PM)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Moderate kitchen queue</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+2 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dinner peak (5:30–8:30 PM)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Highest order volume &amp; traffic</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+4 min</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Off-peak (2:00–5:00 PM, 9:00 PM+)</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Clear streets and open kitchens</span>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+0 min</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Courier Mode Comparison -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-filled -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">two_wheeler</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bike courier</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+              Fastest for routes under 2.5 miles. Cuts through downtown gridlock with minimal curb delay, adding 3–4 minutes in heavy rain.
+            </p>
+          </article>
+
+          <!-- COMPONENT: card-filled -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">directions_car</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Car courier</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary text-pretty">
+              Best for routes over 2.5 miles or large multi-bag orders. Faster on open avenues, with a 2–4 minute buffer for curb parking.
+            </p>
+          </article>
+        </div>
+
+        <!-- Bottom CTA Strip -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ready to check your route?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Enter pickup and drop-off addresses for a live window.</p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="/" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Estimate delivery</span>
+          </a>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Minimal Footer (Shared Shell) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Minute</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-secondary">Honest food delivery time estimates.</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
