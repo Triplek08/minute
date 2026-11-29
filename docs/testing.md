@@ -8,7 +8,7 @@ Run them with:
 python -m pytest -q
 ```
 
-Last result, on 29 November 2026 with Python 3.12: **49 passed**.
+Last result, on 29 November 2026: **51 passed**. This was checked with Python 3.10, 3.12, 3.13, and 3.14.
 
 | File | Tests | What it checks |
 | --- | --- | --- |
@@ -19,8 +19,9 @@ Last result, on 29 November 2026 with Python 3.12: **49 passed**.
 | `tests/test_features.py` | 5 | The extra columns are worked out correctly. Distance explains the most. The script saves its files. |
 | `tests/test_frontend.py` | 7 | The three screens are the same as the design file. The script only uses fields that exist in the design. |
 | `tests/test_app.py` | 2 | The app opens with an estimate from the model and answers a request from the screens. |
+| `tests/test_browser.py` | 2 | `streamlit run app.py` starts and serves the page. A real Chrome or Edge browser opens the app, shows an estimate from the model, and gets a higher estimate after choosing a large order. The browser test is skipped if neither browser is installed. |
 
-GitHub Actions runs the same tests after training a fresh model.
+GitHub Actions runs the same tests after training a fresh model, on Linux and on Windows.
 
 ## Checks in the browser
 
