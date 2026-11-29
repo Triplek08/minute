@@ -1,0 +1,11 @@
+# The Minute design is a light, black-and-white layout, so the app always uses
+# the light theme and keeps Streamlit's own toolbar out of the way.
+[theme]
+base = "light"
+backgroundColor = "#FFFFFF"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
