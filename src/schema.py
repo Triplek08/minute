@@ -1,4 +1,4 @@
-"""Shared dataset schema and model feature definitions."""
+"""Column names used by the app and training code."""
 
 TARGET = "Delivery_Time_min"
 ID_COLUMNS = ("Order_ID",)
@@ -15,4 +15,3 @@ CATEGORICAL_FEATURES = (
 )
 FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 REQUIRED_COLUMNS = (TARGET,) + FEATURES
-
