@@ -1,10 +1,10 @@
-# Limitations and interpretation
+# What to keep in mind
 
-- The estimate reflects patterns in a small, supplied dataset of 1,000 orders. It may not generalize to other cities, restaurants, seasons, or courier fleets.
-- Distance, traffic, and weather are user-provided inputs. The app does not detect current conditions or calculate a route.
-- The target is a point estimate, not a guaranteed delivery window. Test MAE summarizes historical average absolute error; individual predictions may miss by more.
-- No item count or food category is supplied. Preparation time is the only kitchen-related feature.
-- Missing categories and courier experience are imputed from training data, which reduces information available for those rows.
-- A random split evaluates records from the same dataset distribution. It does not establish performance on future dates or entirely new regions.
-- Joblib artifacts should only be loaded from trusted sources. Do not deploy an artifact from an unknown party.
-- Check dataset and design redistribution rights before making a public GitHub repository. The team should choose and add a license before public release.
+- The model was trained on 1,000 delivery records. Other cities, restaurants, seasons, or courier groups may have different patterns.
+- The app uses the distance, weather, and traffic that a person enters. It does not check live conditions or find a route.
+- The result is one estimate, not a promise of when the order will arrive. The MAE score is the average error on the test rows; one delivery can be off by more.
+- The dataset has no item count or food type. Preparation time is the only information about the kitchen.
+- Some rows are missing information. The model fills in those values, but that means it has less detail for those orders.
+- The test rows come from the same dataset. This does not show how the model will do on future deliveries or in a new area.
+- Only load a saved model from a source you trust.
+- Check that you have permission to share the dataset and design before using them in another project. No software license has been added here.
