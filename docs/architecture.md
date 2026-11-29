@@ -6,20 +6,28 @@
 2. It cleans a few basic data problems and splits the rows into groups for training, checking, and final testing.
 3. It trains and compares a few models.
 4. It saves the model that did best on the checking data.
-5. The Streamlit app loads that saved model and uses it to estimate delivery time from the details entered on the page.
+5. The Streamlit app loads that saved model and shows the three Minute screens.
+6. When someone asks for an estimate, the screens send their choices to the app. The app changes them into the model's inputs, asks the model, and sends the numbers back to the screens.
 
 The main files are:
 
 - `src/schema.py` keeps the column names in one place, so the app and training code use the same names.
 - `src/train.py` reads the data, prepares it, trains the models, checks their scores, and saves the result.
 - `src/predict.py` loads the saved model and checks the information sent to it.
-- `app.py` shows the form and the estimate.
+- `src/estimate.py` changes the choices on the screens into the model's inputs and builds the answer.
+- `src/geo.py` finds the road distance between two typed addresses.
+- `frontend/index.html` holds the three screens from the design. `frontend/minute.js` connects their buttons to the app.
+- `app.py` shows the screens in Streamlit and answers them.
 
 The saved model also includes the steps used to fill in missing values and change category names into numbers. This means the app prepares new orders the same way the training code did.
 
+[screens.md](screens.md) explains how each choice on the screens becomes a model input.
+
 ## Running it on your computer
 
-Use Python 3.10, 3.11, or 3.12. Follow the setup commands in the main README. Run `python -m src.train` once before starting the app. Then run `python -m streamlit run app.py`. The model and score files are saved in `models/` and `reports/`.
+Use Python 3.10, 3.11, or 3.12. Follow the setup commands in the main README. Run `python -m src.train`, then `python -m streamlit run app.py`. The model and score files are saved in `models/` and `reports/`. If the model file is missing, the app trains it the first time it opens.
+
+The screens load their fonts and styling from the internet, the same way the design file does, so the app needs an internet connection.
 
 ## GitHub checks
 
@@ -27,4 +35,6 @@ The file `.github/workflows/ci.yml` tells GitHub to set up Python, install the p
 
 ## If the project is changed later
 
-The app cannot calculate a route or check live traffic. To add those features, the project would need a map or traffic service. If a new column is added to the model, update the shared column names, training code, app form, and tests too.
+The app does not check live traffic or weather. To add those, the project would need a traffic or weather service. If a new column is added to the model, update the shared column names, training code, `src/estimate.py`, and tests too.
+
+The screens in `frontend/index.html` must stay the same as the design file. If the design changes, update both, or the design test will fail.
