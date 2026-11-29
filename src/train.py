@@ -1,8 +1,4 @@
-"""Train, evaluate, and save the delivery-time estimator.
-
-Preprocessing is fitted inside scikit-learn pipelines. This ensures that each
-cross-validation fold learns its own imputation and category encoding.
-"""
+"""Train a few models, compare their scores, and save the best one."""
 
 from __future__ import annotations
 
