@@ -1,13 +1,14 @@
-# Team work mapping
+# Project work notes
 
-This repository organizes the nine responsibilities in the supplied project brief into a reproducible deliverable:
+These notes show which parts of the project cover the main tasks:
 
-1. **Problem/features:** README and `docs/data.md` define the task, target, and valid predictors.
-2. **Data acquisition:** `data/raw/Food_Delivery_Times.csv` and its dictionary are included.
-3. **EDA:** The supplied `notebooks/Cleaning_EDA_Split.ipynb` is retained. Its written findings belong to the original notebook and should be rerun if reporting new values.
-4. **Cleaning/preprocessing:** `src/train.py` validates data and fits imputation/encoding within each training fold.
-5–6. **Regression models:** Linear Regression and Random Forest candidates are built in `src/train.py`.
-7. **Evaluation/tuning:** Validation selection, cross-validation search, held-out metrics, and `reports/model_metrics.json` are produced by the training command.
-8–9. **UI/integration:** `app.py` calls the same serialized pipeline through `src/predict.py`.
+1. **Problem and inputs:** The README and data guide explain what the model predicts and which columns it uses.
+2. **Data:** The original CSV is in `data/raw/`. The data guide explains each column.
+3. **Exploring the data:** `notebooks/Cleaning_EDA_Split.ipynb` contains the earlier cleaning and data checks. Rerun the notebook if you need new numbers from it.
+4. **Cleaning and preparation:** `src/train.py` checks the columns and handles missing values while training.
+5. **Models:** The training script compares linear regression and random forest models.
+6. **Checking the models:** The script uses a checking split to choose a model and a separate test split for the final score.
+7. **App:** `app.py` contains the Streamlit form. `src/predict.py` connects the form to the saved model.
+8. **Tests:** The tests check the data, model, and app.
 
-The original Member 7 submission is preserved as `notebooks/Member_7_Dave_original.ipynb`; the replacement `notebooks/Member_7_Dave.ipynb` uses the canonical path. The shared source of truth for feature names is `src/schema.py`.
+The original Member 7 notebook is saved as `notebooks/Member_7_Dave_original.ipynb`. The newer `notebooks/Member_7_Dave.ipynb` points to the training code used in this project. `src/schema.py` holds the column names used by the app and model.
