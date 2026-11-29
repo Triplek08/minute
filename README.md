@@ -1,83 +1,90 @@
-# Minute — Delivery Time Estimator
+# Minute - Food Delivery Time Estimator
 
-Minute is a small, reproducible machine-learning project that estimates food delivery duration from distance, weather, traffic, time of day, vehicle type, preparation time, and courier experience. It includes a Streamlit interface, a scikit-learn training pipeline, the supplied dataset and notebooks, automated checks, and detailed project notes.
+Minute estimates how long a food delivery may take. It uses the distance, weather, traffic level, time of day, vehicle type, food preparation time, and courier experience from the order.
 
-The app uses the actual supervised model trained from the provided dataset. It does not geocode addresses, query live traffic, or invent an ETA from a fixed formula. Enter route distance in kilometres and select the known conditions.
+The app uses a model trained on the delivery data in this repository. It does not find routes from addresses or check live traffic. Enter the distance in kilometres and choose the other details yourself.
 
-## Quick start
+## Run the app
 
-Use Python 3.10–3.12. From the repository root:
+You need Python 3.10, 3.11, or 3.12. In Windows PowerShell, open this folder and run:
 
-```bash
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
 python -m src.train
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-The training command writes `models/delivery_time_model.joblib` and `reports/model_metrics.json`. These generated artifacts are ignored by Git and can be recreated from the raw CSV. Streamlit prints a local URL; open it in your browser.
+Streamlit will show a local web address, usually http://localhost:8501. Open it in your browser.
 
-Run the automated checks with:
+The training step saves the model in `models/delivery_time_model.joblib` and its scores in `reports/model_metrics.json`. These files can be made again by running the training command.
 
-```bash
+To run the tests, use:
+
+```powershell
 python -m pytest -q
 ```
 
-The GitHub Actions workflow installs dependencies, trains the model from the checked-in dataset, and runs the same tests on pushes and pull requests.
+GitHub Actions also runs the training command and tests when a change is pushed to the repository.
 
-## Repository map
+## Files in this project
 
-```text
-app.py                          Streamlit estimator UI
-src/schema.py                   Canonical model input and target names
-src/train.py                    Cleaning, splitting, model selection, evaluation, artifact writing
-src/predict.py                  Artifact loading and prediction validation
-data/raw/                       Original supplied 1,000-row CSV
-data/processed/                 Supplied cleaned CSV
-data/legacy_splits/              Supplied one-hot encoded split CSVs
-notebooks/                      Supplied Colab notebooks, retained for project history
-design/                         User-supplied HTML UI reference
-tests/                          Data, inference, and training tests
-docs/                           Method, data, UI, and decision documentation
-```
+`app.py` - The Streamlit app that takes order details and shows an estimate.
 
-## Data and target
+`src/schema.py` - The column names used by the model.
 
-The raw file contains 1,000 rows and nine columns. `Order_ID` is an identifier and is excluded from model features. `Delivery_Time_min` is the numeric target. The seven predictors are `Distance_km`, `Weather`, `Traffic_Level`, `Time_of_Day`, `Vehicle_Type`, `Preparation_Time_min`, and `Courier_Experience_yrs`.
+`src/train.py` - Prepares the data, trains a few models, compares them, and saves the best one.
 
-The raw dataset has 30 missing entries in each of `Weather`, `Traffic_Level`, `Time_of_Day`, and `Courier_Experience_yrs`. The model pipeline imputes these values during fit: median for numeric features and most frequent value for categories. The imputers are fitted within cross-validation folds and training data only. Unknown category values at prediction time are safely ignored by the one-hot encoder.
+`src/predict.py` - Loads the saved model and uses it to make a delivery-time estimate.
 
-See [the data guide](docs/data.md) for definitions and [the modeling notes](docs/modeling.md) for the full workflow and interpretation.
+`data/raw/` - The original delivery dataset with 1,000 rows.
 
-## Model workflow
+`data/processed/` - A cleaned copy of the dataset.
 
-1. Validate the target and required columns; drop the identifier and duplicate feature/target rows.
-2. Split into training, validation, and final test partitions using a fixed random seed.
-3. Fit a linear regression, a baseline random forest, and a tuned random forest candidate. Tune the forest only with five-fold cross-validation on the training partition.
-4. Select the candidate using validation MAE. Refit it on training plus validation data.
-5. Evaluate the selected model once on the untouched test partition and save the complete preprocessing/model pipeline.
+`data/legacy_splits/` - Earlier training and test files from the project.
 
-MAE is the primary selection metric because it is directly interpretable in minutes. RMSE highlights larger errors; R² describes explained variance. Report values from `reports/model_metrics.json`; scores are data- and split-specific and should not be hard-coded into presentations. Details and limitations are in [modeling.md](docs/modeling.md).
+`notebooks/` - The notebooks used while working with the data and models.
 
-## UI and design fidelity
+`design/` - The HTML design for the Minute app.
 
-The Streamlit UI follows the supplied Minute HTML direction: monochrome surfaces, Alata/Instrument Sans/Source Code Pro typography, pill-shaped action, high-contrast ETA, and explanatory factor cards. It uses preparation minutes rather than the reference’s order-size tiers because the dataset has no item count or order size. It asks for distance directly because the supplied code's address hashing is only a visual simulation and is not a valid route calculation. It describes MAE as average test error rather than a guaranteed delivery window.
+`tests/` - Checks for the data, model, and app.
 
-## Notes on supplied project files
+`docs/` - More notes about how the app and model work.
 
-The supplied cleaning notebook and intermediate CSVs are preserved to document the team's work. `Member_7_Dave.ipynb` is a repaired notebook entry point to the canonical pipeline; the originally submitted notebook is retained as `Member_7_Dave_original.ipynb`. The original used `TARGET_COLUMN = "Delivery_Time"` while the actual target is `Delivery_Time_min`, and selected the model using test results. The archived one-hot splits are not used by the app because they do not contain raw feature categories needed for consistent inference.
+## Data used by the model
 
-## Further documentation
+The dataset has 1,000 rows and nine columns. `Order_ID` identifies each order, so it is not used to make predictions. The model predicts `Delivery_Time_min` from these seven columns: `Distance_km`, `Weather`, `Traffic_Level`, `Time_of_Day`, `Vehicle_Type`, `Preparation_Time_min`, and `Courier_Experience_yrs`.
 
-- [Architecture and setup](docs/architecture.md)
-- [Data dictionary and quality](docs/data.md)
-- [Modeling and evaluation](docs/modeling.md)
-- [Technology choices](docs/decisions.md)
-- [Limitations and responsible interpretation](docs/limitations.md)
-- [Team task mapping](docs/team-work.md)
+Some rows are missing weather, traffic, time of day, or courier experience. The model fills in missing number values with the middle value and missing category values with the most common value. These values are learned from training data when the model is trained.
 
-## License and provenance
+More details about the columns are in [docs/data.md](docs/data.md).
 
-No license was supplied with the dataset or design. Confirm permission to redistribute those materials before publishing the repository publicly. Add a project license only after the contributors choose one.
+## How model training works
+
+The data is split into training, validation, and test groups. The training group is used to fit the models. Three model options are compared: linear regression, a random forest, and a tuned random forest. The validation group helps choose which one to use. The test group is kept aside until the end so it can give a final check of the selected model.
+
+The main score is MAE. It tells us the average size of the prediction error in minutes. RMSE gives more weight to larger errors, and R-squared gives another view of how well the model fits the data. The scores can change if the data or split changes, so check `reports/model_metrics.json` for the results from your run.
+
+More details are in [docs/modeling.md](docs/modeling.md).
+
+## App design
+
+The app uses a simple black-and-white style based on the Minute design file. The dataset does not include order size, so the app asks for food preparation time instead. It asks for distance directly because the project does not have a map or route service. The estimate is not a guaranteed delivery time.
+
+## Earlier project files
+
+The notebooks and CSV files show earlier steps of the project. The original Dave notebook uses an old target column name and chooses a model using test results. The updated notebook points to the training code used by the app. The older notebook and train/test files are kept here for reference; the app does not use them to make predictions.
+
+## More project notes
+
+- [How the app is set up](docs/architecture.md)
+- [What is in the data](docs/data.md)
+- [How the models are trained and checked](docs/modeling.md)
+- [Why these tools were used](docs/decisions.md)
+- [What the estimate cannot tell you](docs/limitations.md)
+- [Project work notes](docs/team-work.md)
+
+## Dataset and design
+
+The dataset and design were provided for this project. Check that you have permission to share them before reusing them elsewhere. No software license has been added yet.
